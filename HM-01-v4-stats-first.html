@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>HM-01 · Home — Stats-first (TikTok Creator Center)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="_shell.css">
+  <style>
+    /* Variant D: Stats-first specifics */
+    .greet-line {
+      padding: 4px 4px 0;
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .greet-line .hello {
+      font-size: 14px; color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+    .greet-line .period {
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* KPI hero grid */
+    .kpi-hero {
+      margin-top: 14px;
+      background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(263 60% 38%) 100%);
+      border-radius: 18px;
+      padding: 18px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-hero::after {
+      content: "";
+      position: absolute;
+      bottom: -50px; right: -20px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, hsl(189 95% 60% / 0.30) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .kpi-hero .label {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .kpi-hero .main-amount {
+      font-size: 38px; font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-top: 4px;
+      line-height: 1;
+    }
+    .kpi-hero .delta {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.18);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .kpi-tile {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+    .kpi-tile .name {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+    }
+    .kpi-tile .val {
+      font-size: 18px; font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 4px;
+    }
+    .kpi-tile .delta-mini {
+      display: inline-flex; align-items: center; gap: 2px;
+      margin-top: 4px;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .kpi-tile .delta-mini.up { color: hsl(142 65% 35%); }
+    .kpi-tile .delta-mini.down { color: hsl(0 70% 50%); }
+    .kpi-tile .spark {
+      display: flex; align-items: flex-end; gap: 2px;
+      height: 18px;
+      margin-top: 6px;
+    }
+    .kpi-tile .spark span {
+      flex: 1;
+      background: hsl(var(--primary) / 0.35);
+      border-radius: 1px;
+    }
+    .kpi-tile .spark span.tall { background: hsl(var(--primary)); }
+
+    /* Trend chart */
+    .trend-card {
+      margin-top: 18px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .trend-card .head {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .trend-card .head .label {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .trend-card .head .pills {
+      display: flex; gap: 6px;
+    }
+    .trend-card .head .pill-mini {
+      font-size: 10px; font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: -0.01em;
+    }
+    .trend-card .head .pill-mini.active {
+      background: hsl(var(--foreground));
+      color: hsl(var(--background));
+    }
+    .trend-svg {
+      width: 100%;
+      height: 80px;
+      margin-top: 10px;
+    }
+    .trend-card .axis {
+      display: flex; justify-content: space-between;
+      margin-top: 6px;
+      font-size: 9px;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Insight bar */
+    .insight {
+      margin-top: 12px;
+      background: hsl(189 95% 43% / 0.08);
+      border: 1px solid hsl(189 95% 43% / 0.20);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px;
+    }
+    .insight svg { color: hsl(189 80% 35%); flex-shrink: 0; }
+    .insight strong {
+      font-weight: 600;
+      color: hsl(189 80% 35%);
+    }
+
+    /* Up next compact */
+    .next-action {
+      margin-top: 18px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 14px;
+      padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .next-action .icon-wrap {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: hsl(var(--primary) / 0.10);
+      color: hsl(var(--primary));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .next-action .body { flex: 1; min-width: 0; }
+    .next-action .label {
+      font-size: 11px; font-weight: 700;
+      color: hsl(28 80% 35%);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .next-action h4 {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+    .next-action .meta {
+      font-size: 11px; color: hsl(var(--muted-foreground));
+      margin-top: 2px;
+    }
+    .next-action .arrow {
+      color: hsl(var(--primary));
+      flex-shrink: 0;
+    }
+
+    /* Section title */
+    .section-title-tight {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-top: 22px;
+      padding: 0 2px 8px;
+    }
+    .section-title-tight h3 {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .section-title-tight .see-all {
+      font-size: 11px; color: hsl(var(--primary)); font-weight: 600;
+    }
+
+    /* Active campaigns table */
+    .camp-table {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .camp-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .camp-row:last-child { border-bottom: 0; }
+    .camp-row .av {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .camp-row .body { flex: 1; min-width: 0; }
+    .camp-row h4 {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .camp-row .stats-line {
+      display: flex; gap: 8px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      font-variant-numeric: tabular-nums;
+    }
+    .camp-row .reward-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: hsl(var(--primary));
+    }
+
+    /* Recs row (compact) */
+    .rec-tile {
+      width: 142px;
+      flex-shrink: 0;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .rec-tile .img {
+      height: 90px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .rec-tile .brand {
+      font-size: 10px; font-weight: 700;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .rec-tile h4 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .rec-tile .reward {
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--primary));
+      margin-top: 4px;
+    }
+
+    .variant-tag {
+      position: absolute; top: -28px; left: 0;
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <div class="variant-tag">D · Stats-first (TikTok Creator Center)</div>
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>● ●● ▮</span>
+    </div>
+
+    <header class="app-header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 28 28" fill="none">
+          <ellipse cx="11" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="17" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="title">Performance</div>
+      <div class="actions">
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Greeting line -->
+      <div class="greet-line">
+        <div class="hello">Hi @sarah_glow 👋</div>
+        <div class="period">Last 30 days</div>
+      </div>
+
+      <!-- KPI hero (earnings spotlighted) -->
+      <div class="kpi-hero">
+        <div class="label">Earned this month</div>
+        <div class="main-amount money">$1,247.50</div>
+        <div class="delta">
+          <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          +18% vs last month · $420 pending
+        </div>
+      </div>
+
+      <!-- 3-tile KPI grid -->
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="name">Views</div>
+          <div class="val money">52.3<span style="font-size:13px;color:hsl(var(--muted-foreground))">K</span></div>
+          <div class="delta-mini up">
+            <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><polyline points="6 15 12 9 18 15"/></svg>
+            +24%
+          </div>
+          <div class="spark">
+            <span style="height:30%"></span><span style="height:50%"></span><span style="height:35%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:70%"></span><span class="tall" style="height:90%"></span>
+          </div>
+        </div>
+        <div class="kpi-tile">
+          <div class="name">Followers</div>
+          <div class="val money">+340</div>
+          <div class="delta-mini up">
+            <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><polyline points="6 15 12 9 18 15"/></svg>
+            +12%
+          </div>
+          <div class="spark">
+            <span style="height:40%"></span><span style="height:35%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:65%"></span><span style="height:70%"></span><span class="tall" style="height:85%"></span>
+          </div>
+        </div>
+        <div class="kpi-tile">
+          <div class="name">Sales</div>
+          <div class="val money">28</div>
+          <div class="delta-mini up">
+            <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><polyline points="6 15 12 9 18 15"/></svg>
+            +6
+          </div>
+          <div class="spark">
+            <span style="height:25%"></span><span style="height:30%"></span><span style="height:45%"></span><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span class="tall" style="height:75%"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend chart card -->
+      <div class="trend-card">
+        <div class="head">
+          <span class="label">Earnings · 30d</span>
+          <div class="pills">
+            <span class="pill-mini">7d</span>
+            <span class="pill-mini active">30d</span>
+            <span class="pill-mini">90d</span>
+          </div>
+        </div>
+        <svg class="trend-svg" viewBox="0 0 320 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#582db5" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#582db5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,60 L20,55 L40,58 L60,52 L80,48 L100,50 L120,42 L140,40 L160,44 L180,38 L200,30 L220,28 L240,22 L260,20 L280,15 L300,12 L320,10 L320,80 L0,80 Z" fill="url(#grad)"/>
+          <path d="M0,60 L20,55 L40,58 L60,52 L80,48 L100,50 L120,42 L140,40 L160,44 L180,38 L200,30 L220,28 L240,22 L260,20 L280,15 L300,12 L320,10" fill="none" stroke="#582db5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="320" cy="10" r="3.5" fill="#582db5"/>
+          <circle cx="320" cy="10" r="6" fill="#582db5" fill-opacity="0.20"/>
+        </svg>
+        <div class="axis">
+          <span>Apr 3</span><span>Apr 10</span><span>Apr 17</span><span>Apr 24</span><span>May 2</span>
+        </div>
+      </div>
+
+      <!-- Insight callout -->
+      <div class="insight">
+        <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 13.73-4 6.93"/></svg>
+        <div>
+          <strong>Spark Ads insight:</strong> Your boosted Reel for Glow Recipe is converting <strong>2.4× better</strong> than your organic average. Try boosting one more.
+        </div>
+      </div>
+
+      <!-- Up next action -->
+      <div class="next-action">
+        <div class="icon-wrap">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+        </div>
+        <div class="body">
+          <div class="label">Up next · 2d left</div>
+          <h4>Submit Reel — Glow Recipe</h4>
+          <div class="meta">5 to-dos across 3 campaigns</div>
+        </div>
+        <svg class="lucide-md arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+
+      <!-- Active campaigns -->
+      <div class="section-title-tight">
+        <h3>Active campaigns</h3>
+        <span class="see-all">All 3</span>
+      </div>
+      <div class="camp-table">
+        <div class="camp-row">
+          <div class="av" style="background:linear-gradient(135deg,#ff6b8b,#ff9bb8)">G</div>
+          <div class="body">
+            <h4>Glow Recipe — Watermelon Glow</h4>
+            <div class="stats-line">
+              <span class="stage-chip" data-stage="submit" style="font-size:9px;padding:1px 6px">SUBMIT</span>
+              <span>· 14.2K views</span>
+              <span>· 18 sales</span>
+            </div>
+          </div>
+          <div class="reward-pill money">+$185</div>
+        </div>
+        <div class="camp-row">
+          <div class="av" style="background:linear-gradient(135deg,#5cb874,#88d49a)">i</div>
+          <div class="body">
+            <h4>innisfree — Green Tea Serum</h4>
+            <div class="stats-line">
+              <span class="stage-chip" data-stage="shipping" style="font-size:9px;padding:1px 6px">SHIPPING</span>
+              <span>· Arrives May 5</span>
+            </div>
+          </div>
+          <div class="reward-pill money" style="color:hsl(var(--muted-foreground))">$30</div>
+        </div>
+        <div class="camp-row">
+          <div class="av" style="background:linear-gradient(135deg,#ffae8c,#ffc8a8)">L</div>
+          <div class="body">
+            <h4>Laneige — Lip Sleeping Mask</h4>
+            <div class="stats-line">
+              <span class="stage-chip" data-stage="review" style="font-size:9px;padding:1px 6px">REVIEW</span>
+              <span>· Decision May 6</span>
+            </div>
+          </div>
+          <div class="reward-pill money" style="color:hsl(var(--muted-foreground))">$40</div>
+        </div>
+      </div>
+
+      <!-- Recommended -->
+      <div class="section-title-tight">
+        <h3>Recommended</h3>
+        <span class="see-all">See all</span>
+      </div>
+      <div class="h-scroll">
+        <div class="rec-tile">
+          <div class="img product-hero" data-tone="cream"></div>
+          <div class="brand">COSRX</div>
+          <h4>Snail Mucin Power Essence</h4>
+          <div class="reward money">$35 + 10%</div>
+        </div>
+        <div class="rec-tile">
+          <div class="img product-hero" data-tone="cyan"></div>
+          <div class="brand">Skin1004</div>
+          <h4>Centella Ampoule</h4>
+          <div class="reward money">$45 + 8%</div>
+        </div>
+        <div class="rec-tile">
+          <div class="img product-hero"></div>
+          <div class="brand">Beauty of Joseon</div>
+          <h4>Glow Serum Propolis</h4>
+          <div class="reward money">$50 + 12%</div>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="tab-bar">
+      <a class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="hsl(var(--primary))" stroke="hsl(var(--primary))" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2Z"/></svg>
+        <span class="label">Home</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span class="label">Campaigns</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <span class="label">Community</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5z"/></svg>
+        <span class="label">Wallet</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4"/></svg>
+        <span class="label">Me</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>

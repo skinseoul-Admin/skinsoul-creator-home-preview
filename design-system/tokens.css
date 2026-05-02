@@ -1,0 +1,264 @@
+/* ============================================================
+   Skin Seoul Creator Commerce — Design System
+   Source: @shadcn/ui Design System v8 (Community Figma file)
+   Built on: Radix UI + Tailwind CSS
+   Tokens use HSL channels so you can theme without rewriting CSS.
+   ============================================================ */
+
+:root {
+  /* -------- Neutral base (default = Zinc) ----------
+     shadcn lets you swap to Slate / Stone / Gray / Neutral
+     by changing only the H/S of these values.
+     Zinc is the most common default.                 */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+
+  /* ── Brand · Primary (Purple) ─────────────────────────────────
+     Used across all interactive elements: CTAs, links, inputs,
+     active states. 500 is the new main, 600 is the previous main. */
+  --primary-50:  #f7f3ff;
+  --primary-100: #e1d3ff;
+  --primary-200: #c7adff;
+  --primary-300: #976df3;
+  --primary-400: #6f3fd7;
+  --primary-500: #582db5;   /* New main */
+  --primary-600: #3d1690;   /* Prev. main */
+  --primary-700: #311275;
+  --primary-800: #250a5d;
+  --primary-900: #200d48;
+
+  /* HSL mirror of primary-500 so hsl(var(--primary)) and any
+     Tailwind utilities (bg-primary, text-primary, ring) pick up
+     the brand purple automatically. */
+  --primary: 259 60% 44%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 259 60% 44%;
+
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+
+  --radius: 0.5rem;          /* 8px — Default. shadcn ranges 0–1rem. */
+
+  /* -------- Charts / data viz palette --------- */
+  --chart-1: 12 76% 61%;     /* warm orange */
+  --chart-2: 173 58% 39%;    /* teal */
+  --chart-3: 197 37% 24%;    /* deep blue */
+  --chart-4: 43 74% 66%;     /* yellow */
+  --chart-5: 27 87% 67%;     /* coral */
+
+  /* -------- Sidebar variant (admin chrome) --------- */
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 259 60% 44%;        /* brand purple-500 */
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 259 60% 44%;
+}
+
+/* -------- Dark mode --------
+   Same token shape, inverted lightness. */
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+
+  /* Brand purple stays the same scale; primary shifts to a lighter
+     step (400) on dark backgrounds for proper contrast. */
+  --primary: 261 65% 55%;        /* mirrors primary-400 #6f3fd7 */
+  --primary-foreground: 0 0% 100%;
+  --ring: 261 65% 55%;
+
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+/* ============================================================
+   ACCENT THEMES
+   shadcn ships these as drop-in overrides. Pick ONE by adding
+   a class to <html>: <html class="theme-violet">.
+   Default (no class) uses neutral primary.
+   ============================================================ */
+
+.theme-violet      { --primary: 262.1 83.3% 57.8%; --primary-foreground: 210 20% 98%; --ring: 262.1 83.3% 57.8%; }
+.dark.theme-violet { --primary: 263.4 70% 50.4%;   --primary-foreground: 210 20% 98%; --ring: 263.4 70% 50.4%; }
+
+.theme-blue        { --primary: 221.2 83.2% 53.3%; --primary-foreground: 210 40% 98%; --ring: 221.2 83.2% 53.3%; }
+.dark.theme-blue   { --primary: 217.2 91.2% 59.8%; --primary-foreground: 222.2 47.4% 11.2%; --ring: 224.3 76.3% 48%; }
+
+.theme-green       { --primary: 142.1 76.2% 36.3%; --primary-foreground: 355.7 100% 97.3%; --ring: 142.1 76.2% 36.3%; }
+.dark.theme-green  { --primary: 142.1 70.6% 45.3%; --primary-foreground: 144.9 80.4% 10%; --ring: 142.4 71.8% 29.2%; }
+
+.theme-rose        { --primary: 346.8 77.2% 49.8%; --primary-foreground: 355.7 100% 97.3%; --ring: 346.8 77.2% 49.8%; }
+.dark.theme-rose   { --primary: 346.8 77.2% 49.8%; --primary-foreground: 355.7 100% 97.3%; --ring: 346.8 77.2% 49.8%; }
+
+.theme-orange      { --primary: 24.6 95% 53.1%; --primary-foreground: 60 9.1% 97.8%; --ring: 24.6 95% 53.1%; }
+.dark.theme-orange { --primary: 20.5 90.2% 48.2%; --primary-foreground: 60 9.1% 97.8%; --ring: 20.5 90.2% 48.2%; }
+
+.theme-yellow      { --primary: 47.9 95.8% 53.1%; --primary-foreground: 26 83.3% 14.1%; --ring: 47.9 95.8% 53.1%; }
+.dark.theme-yellow { --primary: 47.9 95.8% 53.1%; --primary-foreground: 26 83.3% 14.1%; --ring: 47.9 95.8% 53.1%; }
+
+.theme-red         { --primary: 0 72.2% 50.6%; --primary-foreground: 0 85.7% 97.3%; --ring: 0 72.2% 50.6%; }
+.dark.theme-red    { --primary: 0 72.2% 50.6%; --primary-foreground: 0 85.7% 97.3%; --ring: 0 72.2% 50.6%; }
+
+/* ============================================================
+   Base reset — applied automatically to body
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system,
+               "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Type scale — matches shadcn typography conventions
+   (Tailwind class names included for cross-reference)
+   ============================================================ */
+
+.h1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 800; letter-spacing: -0.02em; }   /* text-4xl */
+.h2 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }  /* text-3xl */
+.h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.02em; }       /* text-2xl */
+.h4 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }   /* text-xl */
+.lead { font-size: 1.25rem; line-height: 1.75rem; color: hsl(var(--muted-foreground)); }
+.large { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }                        /* text-lg */
+.small { font-size: 0.875rem; line-height: 1; font-weight: 500; }                              /* text-sm */
+.muted { font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--muted-foreground)); }
+
+/* ============================================================
+   Component primitives — minimal, unopinionated.
+   Use these as building blocks; full components live in
+   components.html for visual reference.
+   ============================================================ */
+
+.ui-card {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+}
+
+.ui-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 2.25rem; padding: 0 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem; font-weight: 500;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: 0; cursor: pointer;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+.ui-button:hover { opacity: 0.9; }
+.ui-button[data-variant="outline"] {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+.ui-button[data-variant="ghost"] { background: transparent; color: hsl(var(--foreground)); }
+.ui-button[data-variant="secondary"] {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+.ui-button[data-size="sm"]  { height: 2rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+.ui-button[data-size="lg"]  { height: 2.5rem; padding: 0 2rem; font-size: 0.9375rem; }
+.ui-button[data-size="icon"]{ height: 2.25rem; width: 2.25rem; padding: 0; }
+
+.ui-input {
+  display: block; width: 100%;
+  height: 2.25rem; padding: 0 0.75rem;
+  border: 1px solid hsl(var(--input));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  outline: none;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+.ui-input:focus {
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 2px hsl(var(--ring) / 0.20);
+}
+
+.ui-badge {
+  display: inline-flex; align-items: center;
+  height: 1.25rem; padding: 0 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem; font-weight: 500;
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+.ui-badge[data-variant="outline"] {
+  background: transparent;
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.ui-separator { height: 1px; background: hsl(var(--border)); border: 0; margin: 1rem 0; }
+
+/* Tailwind-style utility helpers if you don't want to load Tailwind */
+.bg-background { background: hsl(var(--background)); }
+.bg-card       { background: hsl(var(--card)); }
+.bg-muted      { background: hsl(var(--muted)); }
+.bg-primary    { background: hsl(var(--primary)); }
+.text-foreground       { color: hsl(var(--foreground)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+.text-primary          { color: hsl(var(--primary)); }
+.border-border         { border-color: hsl(var(--border)); }

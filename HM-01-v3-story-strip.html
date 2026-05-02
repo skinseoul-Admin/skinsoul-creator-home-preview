@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>HM-01 · Home — Story-strip (Sephora editorial)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="_shell.css">
+  <style>
+    /* Variant C: Story-strip specifics */
+    .greet-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 4px 0;
+    }
+    .greet-bar .hello {
+      font-size: 18px; font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .greet-bar .hello .wave { font-weight: 500; }
+    .greet-bar .earnings {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: hsl(var(--primary) / 0.10);
+      color: hsl(var(--primary));
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Stories at top */
+    .stories {
+      margin-top: 14px;
+      padding: 0 4px;
+    }
+    .stories-row {
+      display: flex; gap: 14px;
+      overflow-x: auto;
+      margin: 0 -16px;
+      padding: 4px 16px;
+    }
+    .stories-row::-webkit-scrollbar { display: none; }
+    .story-item {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      flex-shrink: 0;
+    }
+    .story-ring {
+      width: 60px; height: 60px;
+      border-radius: 9999px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(189 95% 43%) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-ring.viewed { background: hsl(var(--border)); }
+    .story-ring .inner {
+      width: 100%; height: 100%;
+      background: white;
+      border-radius: 9999px;
+      padding: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-ring .inner > div {
+      width: 100%; height: 100%;
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.04em;
+    }
+    .story-item .label {
+      font-size: 10px; font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      max-width: 64px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .story-add .inner > div {
+      background: hsl(var(--muted));
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* Up-next horizontal strip */
+    .up-next {
+      margin-top: 18px;
+    }
+    .up-next .strip-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 0 4px 8px;
+    }
+    .up-next h3 {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .up-next .count {
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+    .todo-item {
+      width: 240px;
+      flex-shrink: 0;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex; gap: 10px;
+      align-items: flex-start;
+    }
+    .todo-item .icon-wrap {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: hsl(var(--primary) / 0.10);
+      color: hsl(var(--primary));
+    }
+    .todo-item .body {
+      flex: 1; min-width: 0;
+    }
+    .todo-item .verb {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .todo-item .ref {
+      font-size: 11px; color: hsl(var(--muted-foreground));
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .todo-item .due {
+      font-size: 10px; font-weight: 600;
+      color: hsl(28 80% 35%);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Editorial banner row */
+    .editorial {
+      margin-top: 22px;
+      border-radius: 16px;
+      padding: 18px;
+      background: linear-gradient(120deg, hsl(var(--primary) / 0.10) 0%, hsl(189 95% 43% / 0.10) 100%);
+      border: 1px solid hsl(var(--primary) / 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .editorial .eyebrow {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: hsl(var(--primary));
+    }
+    .editorial h2 {
+      font-size: 22px; font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 6px;
+      max-width: 70%;
+    }
+    .editorial p {
+      font-size: 12px; color: hsl(var(--muted-foreground));
+      margin-top: 6px;
+      max-width: 75%;
+    }
+    .editorial .editorial-cta {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: hsl(var(--primary));
+      color: white;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .editorial .deco {
+      position: absolute; right: -10px; top: -10px;
+      font-size: 84px;
+      opacity: 0.5;
+    }
+
+    /* Generic strip */
+    .row-strip {
+      margin-top: 22px;
+    }
+    .row-strip .head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 0 4px 8px;
+    }
+    .row-strip h3 {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .row-strip .head .see-all {
+      font-size: 11px; color: hsl(var(--primary)); font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .strip-card {
+      width: 156px;
+      flex-shrink: 0;
+      background: transparent;
+    }
+    .strip-card .img {
+      height: 156px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+    .strip-card .brand-tag {
+      font-size: 10px; font-weight: 700;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .strip-card h4 {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+    .strip-card .reward {
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--primary));
+      margin-top: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-strip-card {
+      width: 110px;
+      flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .brand-strip-card .brand-circle {
+      width: 72px; height: 72px;
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    }
+    .brand-strip-card .name {
+      font-size: 11px; font-weight: 600;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+    .brand-strip-card .meta {
+      font-size: 10px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .post-card {
+      width: 220px;
+      flex-shrink: 0;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .post-card .cover {
+      height: 110px;
+    }
+    .post-card .body {
+      padding: 10px 12px 12px;
+    }
+    .post-card .post-tag {
+      font-size: 10px; font-weight: 700;
+      color: hsl(var(--primary));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .post-card h4 {
+      font-size: 13px; font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .post-card .meta {
+      font-size: 10px; color: hsl(var(--muted-foreground));
+      margin-top: 6px;
+      display: flex; gap: 6px;
+    }
+
+    .variant-tag {
+      position: absolute; top: -28px; left: 0;
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <div class="variant-tag">C · Story-strip (Sephora editorial)</div>
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>● ●● ▮</span>
+    </div>
+
+    <header class="app-header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 28 28" fill="none">
+          <ellipse cx="11" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="17" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="title">SkinSoul</div>
+      <div class="actions">
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Greeting -->
+      <div class="greet-bar">
+        <div class="hello"><span class="wave">Hi</span> @sarah_glow 👋</div>
+        <div class="earnings money">$1,247</div>
+      </div>
+
+      <!-- Story-style campaign rings -->
+      <div class="stories">
+        <div class="stories-row">
+          <div class="story-item">
+            <div class="story-ring story-add">
+              <div class="inner">
+                <div>
+                  <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </div>
+              </div>
+            </div>
+            <span class="label">Discover</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring">
+              <div class="inner">
+                <div style="background:linear-gradient(135deg,#ff6b8b,#ff9bb8)">G</div>
+              </div>
+            </div>
+            <span class="label">Glow Recipe</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring">
+              <div class="inner">
+                <div style="background:linear-gradient(135deg,#5cb874,#88d49a)">i</div>
+              </div>
+            </div>
+            <span class="label">innisfree</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring viewed">
+              <div class="inner">
+                <div style="background:linear-gradient(135deg,#ffae8c,#ffc8a8)">L</div>
+              </div>
+            </div>
+            <span class="label">Laneige</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring viewed">
+              <div class="inner">
+                <div style="background:linear-gradient(135deg,#9d8ec9,#bba8e0)">C</div>
+              </div>
+            </div>
+            <span class="label">COSRX</span>
+          </div>
+          <div class="story-item">
+            <div class="story-ring viewed">
+              <div class="inner">
+                <div style="background:linear-gradient(135deg,#7fc3d9,#a8d8e6)">S</div>
+              </div>
+            </div>
+            <span class="label">Skin1004</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Up-next strip -->
+      <div class="up-next">
+        <div class="strip-head">
+          <h3>Up next</h3>
+          <span class="count">5 across 3 campaigns</span>
+        </div>
+        <div class="h-scroll">
+          <div class="todo-item">
+            <div class="icon-wrap">
+              <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+            </div>
+            <div class="body">
+              <div class="verb">Submit Reel</div>
+              <div class="ref">Glow Recipe — Watermelon Glow</div>
+              <div class="due">Due in 2 days</div>
+            </div>
+          </div>
+          <div class="todo-item">
+            <div class="icon-wrap" style="background:hsl(189 95% 43% / 0.10);color:hsl(189 80% 35%)">
+              <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6"/><path d="M19 13v6"/><path d="m21 8-9 4-9-4 9-4z"/><path d="M3 8v8l5 2"/><path d="m21 12-9 4-3-1.3"/></svg>
+            </div>
+            <div class="body">
+              <div class="verb">Spark Ads code</div>
+              <div class="ref">innisfree · Reel #2</div>
+              <div class="due" style="color:hsl(189 80% 35%)">Tomorrow</div>
+            </div>
+          </div>
+          <div class="todo-item">
+            <div class="icon-wrap" style="background:hsl(28 95% 55% / 0.12);color:hsl(28 80% 35%)">
+              <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12V7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v5"/><rect x="3" y="12" width="18" height="9" rx="2"/></svg>
+            </div>
+            <div class="body">
+              <div class="verb">Confirm address</div>
+              <div class="ref">Laneige — Lip Mask sample</div>
+              <div class="due">Within 4 days</div>
+            </div>
+          </div>
+          <div class="todo-item">
+            <div class="icon-wrap" style="background:hsl(48 95% 50% / 0.15);color:hsl(38 80% 35%)">
+              <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="body">
+              <div class="verb">Reply to brand</div>
+              <div class="ref">Glow Recipe ops</div>
+              <div class="due" style="color:hsl(38 80% 35%)">Awaiting your reply</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial hero -->
+      <div class="editorial">
+        <div class="deco">🌸</div>
+        <div class="eyebrow">Spring Glow Challenge</div>
+        <h2>Win a $500 boost</h2>
+        <p>Post a Spring GRWM with any K-beauty product. Top 5 get a Spark Ads boost.</p>
+        <a class="editorial-cta">
+          Join · 4 days left
+          <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Trending now strip -->
+      <div class="row-strip">
+        <div class="head">
+          <h3>Trending campaigns</h3>
+          <span class="see-all">See all</span>
+        </div>
+        <div class="h-scroll">
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="peach"></div>
+            <div class="brand-tag">Laneige</div>
+            <h4>Lip Sleeping Mask · Berry</h4>
+            <div class="reward money">$40 + 12% commission</div>
+          </div>
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="cream"></div>
+            <div class="brand-tag">COSRX</div>
+            <h4>Snail Mucin Power Essence</h4>
+            <div class="reward money">$35 + 10% commission</div>
+          </div>
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="cyan"></div>
+            <div class="brand-tag">Skin1004</div>
+            <h4>Madagascar Centella Ampoule</h4>
+            <div class="reward money">$45 + 8% commission</div>
+          </div>
+          <div class="strip-card">
+            <div class="img product-hero"></div>
+            <div class="brand-tag">Beauty of Joseon</div>
+            <h4>Glow Serum Propolis</h4>
+            <div class="reward money">$50 + 12% commission</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New drops strip -->
+      <div class="row-strip">
+        <div class="head">
+          <h3>New drops</h3>
+          <span class="see-all">See all</span>
+        </div>
+        <div class="h-scroll">
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="rose"></div>
+            <div class="brand-tag">Sample box</div>
+            <h4>May VIP box</h4>
+            <div class="reward money" style="color:hsl(var(--muted-foreground))">Pick by May 4</div>
+          </div>
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="cream"></div>
+            <div class="brand-tag">Round Lab</div>
+            <h4>1025 Dokdo Toner — relaunch</h4>
+            <div class="reward money">First access</div>
+          </div>
+          <div class="strip-card">
+            <div class="img product-hero" data-tone="green"></div>
+            <div class="brand-tag">Anua</div>
+            <h4>Heartleaf 77 Soothing</h4>
+            <div class="reward money">Restock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brands -->
+      <div class="row-strip">
+        <div class="head">
+          <h3>Brands to know</h3>
+          <span class="see-all">All brands</span>
+        </div>
+        <div class="h-scroll">
+          <div class="brand-strip-card">
+            <div class="brand-circle" style="background:linear-gradient(135deg,#ff6b8b,#ff9bb8)">G</div>
+            <div class="name">Glow Recipe</div>
+            <div class="meta">3 active</div>
+          </div>
+          <div class="brand-strip-card">
+            <div class="brand-circle" style="background:linear-gradient(135deg,#5cb874,#88d49a)">i</div>
+            <div class="name">innisfree</div>
+            <div class="meta">2 active</div>
+          </div>
+          <div class="brand-strip-card">
+            <div class="brand-circle" style="background:linear-gradient(135deg,#ffae8c,#ffc8a8)">L</div>
+            <div class="name">Laneige</div>
+            <div class="meta">1 active</div>
+          </div>
+          <div class="brand-strip-card">
+            <div class="brand-circle" style="background:linear-gradient(135deg,#9d8ec9,#bba8e0)">C</div>
+            <div class="name">COSRX</div>
+            <div class="meta">1 active</div>
+          </div>
+          <div class="brand-strip-card">
+            <div class="brand-circle" style="background:linear-gradient(135deg,#7fc3d9,#a8d8e6)">S</div>
+            <div class="name">Skin1004</div>
+            <div class="meta">1 active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- From the team strip -->
+      <div class="row-strip">
+        <div class="head">
+          <h3>From the SkinSoul team</h3>
+          <span class="see-all">All posts</span>
+        </div>
+        <div class="h-scroll">
+          <div class="post-card">
+            <div class="cover product-hero" data-tone="peach"></div>
+            <div class="body">
+              <div class="post-tag">Tutorial</div>
+              <h4>How to film a hook that holds — 3 patterns</h4>
+              <div class="meta">5 min read · 2d ago</div>
+            </div>
+          </div>
+          <div class="post-card">
+            <div class="cover product-hero" data-tone="cyan"></div>
+            <div class="body">
+              <div class="post-tag">Spotlight</div>
+              <h4>Creator of the month: @minha.skin</h4>
+              <div class="meta">3 min read · 1w ago</div>
+            </div>
+          </div>
+          <div class="post-card">
+            <div class="cover product-hero" data-tone="green"></div>
+            <div class="body">
+              <div class="post-tag">Update</div>
+              <h4>New Spark Ads bonuses launching May 12</h4>
+              <div class="meta">2 min read · 4d ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="tab-bar">
+      <a class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="hsl(var(--primary))" stroke="hsl(var(--primary))" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2Z"/></svg>
+        <span class="label">Home</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span class="label">Campaigns</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <span class="label">Community</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5z"/></svg>
+        <span class="label">Wallet</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4"/></svg>
+        <span class="label">Me</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>

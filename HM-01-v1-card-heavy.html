@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>HM-01 · Home — Card-heavy (Sephora vibe)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="_shell.css">
+  <style>
+    /* Variant A: Card-heavy specifics */
+    .greet-card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 4px;
+    }
+    .earnings-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: hsl(var(--primary) / 0.10);
+      color: hsl(var(--primary));
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .todo-hero {
+      margin-top: 14px;
+      background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(263 60% 38%) 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .todo-hero::after {
+      content: "";
+      position: absolute; right: -40px; top: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .todo-hero .label-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+    .todo-hero h3 {
+      font-size: 19px; font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-top: 8px;
+    }
+    .todo-hero .meta {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+    .todo-hero .cta-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: white;
+      color: hsl(var(--primary));
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .campaign-hero {
+      margin-top: 12px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .campaign-hero .hero-img {
+      height: 168px;
+      position: relative;
+    }
+    .campaign-hero .brand-row {
+      position: absolute; top: 12px; left: 12px;
+      display: flex; align-items: center; gap: 8px;
+      background: hsla(0, 0%, 100%, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px 6px 6px;
+      border-radius: 9999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .campaign-hero .brand-row .brand-logo {
+      width: 22px; height: 22px;
+      border-radius: 9999px;
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .campaign-hero .stage-pin {
+      position: absolute; top: 12px; right: 12px;
+    }
+    .campaign-hero .body {
+      padding: 14px 16px 16px;
+    }
+    .campaign-hero .body h3 {
+      font-size: 16px; font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .campaign-hero .body .meta {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+    }
+    .campaign-hero .footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid hsl(var(--border));
+    }
+    .reward-summary {
+      font-size: 13px; font-weight: 600;
+      color: hsl(var(--foreground));
+      letter-spacing: -0.01em;
+    }
+    .reward-summary .sub {
+      display: block;
+      font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px;
+      background: hsl(var(--primary));
+      color: white;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .rec-card {
+      width: 224px;
+      flex-shrink: 0;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .rec-card .hero-img { height: 140px; }
+    .rec-card .body { padding: 12px 14px 14px; }
+    .rec-card .brand-tag {
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .rec-card h4 {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .rec-card .reward {
+      font-size: 12px;
+      font-weight: 600;
+      color: hsl(var(--primary));
+      margin-top: 8px;
+      letter-spacing: -0.01em;
+    }
+    .rec-card .deadline {
+      font-size: 11px;
+      color: hsl(var(--muted-foreground));
+      margin-top: 2px;
+    }
+
+    .drop-card {
+      width: 168px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .drop-card .img { height: 168px; }
+    .drop-card .label-overlay {
+      position: absolute; bottom: 8px; left: 8px; right: 8px;
+      background: hsla(240, 10%, 4%, 0.82);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .drop-card .label-overlay .name { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+    .drop-card .label-overlay .badge { font-size: 10px; opacity: 0.8; margin-top: 1px; }
+
+    .challenge-card {
+      margin-top: 10px;
+      background: linear-gradient(120deg, hsl(189 95% 43% / 0.08) 0%, hsl(var(--primary) / 0.08) 100%);
+      border: 1px solid hsl(var(--primary) / 0.15);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .challenge-card .emoji {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .challenge-card .label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(var(--primary)); }
+    .challenge-card h4 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; }
+    .challenge-card .meta { font-size: 12px; color: hsl(var(--muted-foreground)); margin-top: 3px; }
+
+    .msg-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .msg-row:last-child { border-bottom: 0; }
+    .msg-row .msg-body { flex: 1; min-width: 0; }
+    .msg-row .name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .msg-row .preview { font-size: 12px; color: hsl(var(--muted-foreground)); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .msg-row .time { font-size: 11px; color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+
+    /* Variant tag */
+    .variant-tag {
+      position: absolute; top: -28px; left: 0;
+      font-size: 11px; font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <div class="variant-tag">A · Card-heavy (Sephora vibe)</div>
+
+    <!-- Status bar -->
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>● ●● ▮</span>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 28 28" fill="none">
+          <ellipse cx="11" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="17" cy="14" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="title">Home</div>
+      <div class="actions">
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn">
+          <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="content">
+
+      <!-- Greeting + earnings -->
+      <div class="greet-card">
+        <div>
+          <div style="font-size: 12px; color: hsl(var(--muted-foreground)); font-weight: 500;">Hi @sarah_glow 👋</div>
+          <div style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px;">Welcome back</div>
+        </div>
+        <div class="earnings-pill money">
+          <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          $1,247
+        </div>
+      </div>
+
+      <!-- Top to-do hero -->
+      <div class="todo-hero">
+        <div class="label-row">
+          <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Up next · due in 2 days</span>
+        </div>
+        <h3>Submit Reel for Glow Recipe — Watermelon Glow</h3>
+        <p class="meta">5 to-dos across all your campaigns</p>
+        <a class="cta-btn">
+          Continue
+          <svg class="lucide-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Active campaign hero 1 -->
+      <div class="section-title">
+        Active campaigns
+        <span class="see-all">See all 3</span>
+      </div>
+
+      <div class="campaign-hero">
+        <div class="hero-img product-hero" data-tone="rose">
+          <div class="brand-row">
+            <div class="brand-logo" style="background: linear-gradient(135deg, #ff6b8b, #ff9bb8)">G</div>
+            Glow Recipe
+          </div>
+          <div class="stage-pin">
+            <span class="stage-chip" data-stage="submit">SUBMIT</span>
+          </div>
+        </div>
+        <div class="body">
+          <h3>Watermelon Glow Niacinamide Dew Drops</h3>
+          <div class="meta">
+            <span>1 Reel + 1 Story</span>
+            <span style="color:hsl(var(--border))">·</span>
+            <span>Due in 2 days</span>
+          </div>
+          <div class="footer">
+            <div class="reward-summary money">
+              $50 + 10%
+              <span class="sub">commission · payout May 18</span>
+            </div>
+            <a class="cta-primary">Continue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="campaign-hero" style="margin-top:12px;">
+        <div class="hero-img product-hero" data-tone="green">
+          <div class="brand-row">
+            <div class="brand-logo" style="background: linear-gradient(135deg, #5cb874, #88d49a)">i</div>
+            innisfree
+          </div>
+          <div class="stage-pin">
+            <span class="stage-chip" data-stage="shipping">SHIPPING</span>
+          </div>
+        </div>
+        <div class="body">
+          <h3>Green Tea Seed Hyaluronic Serum</h3>
+          <div class="meta">
+            <span>Tracking · arriving May 5</span>
+          </div>
+          <div class="footer">
+            <div class="reward-summary money">
+              $30 + 8%
+              <span class="sub">commission · est. May 22 payout</span>
+            </div>
+            <a class="cta-primary" style="background:hsl(var(--muted));color:hsl(var(--foreground))">Track</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended for you -->
+      <div class="section-title">
+        Recommended for you
+        <span class="see-all">See all</span>
+      </div>
+
+      <div class="h-scroll">
+        <div class="rec-card">
+          <div class="hero-img product-hero" data-tone="peach"></div>
+          <div class="body">
+            <div class="brand-tag">Laneige</div>
+            <h4>Lip Sleeping Mask · Berry</h4>
+            <div class="reward">$40 + 12% commission</div>
+            <div class="deadline">Apply by May 9</div>
+          </div>
+        </div>
+        <div class="rec-card">
+          <div class="hero-img product-hero" data-tone="cream"></div>
+          <div class="body">
+            <div class="brand-tag">COSRX</div>
+            <h4>Snail Mucin Power Essence</h4>
+            <div class="reward">$35 + 10% commission</div>
+            <div class="deadline">Apply by May 11</div>
+          </div>
+        </div>
+        <div class="rec-card">
+          <div class="hero-img product-hero" data-tone="cyan"></div>
+          <div class="body">
+            <div class="brand-tag">Skin1004</div>
+            <h4>Madagascar Centella Ampoule</h4>
+            <div class="reward">$45 + 8% commission</div>
+            <div class="deadline">Apply by May 14</div>
+          </div>
+        </div>
+        <div class="rec-card">
+          <div class="hero-img product-hero"></div>
+          <div class="body">
+            <div class="brand-tag">Beauty of Joseon</div>
+            <h4>Glow Serum · Propolis</h4>
+            <div class="reward">$50 + 12% commission</div>
+            <div class="deadline">Apply by May 16</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New product drops -->
+      <div class="section-title">
+        New drops
+        <span class="see-all">See all</span>
+      </div>
+
+      <div class="h-scroll">
+        <div class="drop-card">
+          <div class="img product-hero" data-tone="rose"></div>
+          <div class="label-overlay">
+            <div class="name">May Sample Box</div>
+            <div class="badge">VIP tier · ships May 7</div>
+          </div>
+        </div>
+        <div class="drop-card">
+          <div class="img product-hero" data-tone="cream"></div>
+          <div class="label-overlay">
+            <div class="name">Round Lab — 1025 Dokdo Toner</div>
+            <div class="badge">New launch</div>
+          </div>
+        </div>
+        <div class="drop-card">
+          <div class="img product-hero" data-tone="green"></div>
+          <div class="label-overlay">
+            <div class="name">Anua — Heartleaf 77</div>
+            <div class="badge">Restock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenge -->
+      <div class="challenge-card">
+        <div class="emoji">🌸</div>
+        <div style="flex:1">
+          <div class="label">Live challenge</div>
+          <h4>Spring Glow Challenge</h4>
+          <div class="meta">412 creators in · 4 days left</div>
+        </div>
+        <svg class="lucide-md" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+
+      <!-- Recent messages -->
+      <div class="section-title">
+        Messages
+        <span class="see-all">Inbox</span>
+      </div>
+
+      <div class="card" style="padding:4px 14px">
+        <div class="msg-row">
+          <div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#ff6b8b,#ff9bb8);color:white;font-size:14px">G</div>
+          <div class="msg-body">
+            <div class="name">Glow Recipe ops</div>
+            <div class="preview">Looking great! Quick note on the caption…</div>
+          </div>
+          <div class="time">2h</div>
+        </div>
+        <div class="msg-row">
+          <div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#5cb874,#88d49a);color:white;font-size:14px">i</div>
+          <div class="msg-body">
+            <div class="name">innisfree ops</div>
+            <div class="preview">Your sample shipped. Tracking inside.</div>
+          </div>
+          <div class="time">1d</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tab bar -->
+    <nav class="tab-bar">
+      <a class="tab-item active">
+        <svg viewBox="0 0 24 24" fill="hsl(var(--primary))" stroke="hsl(var(--primary))" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2Z"/></svg>
+        <span class="label">Home</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span class="label">Campaigns</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        <span class="label">Community</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5z"/></svg>
+        <span class="label">Wallet</span>
+      </a>
+      <a class="tab-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4"/></svg>
+        <span class="label">Me</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>
